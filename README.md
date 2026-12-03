@@ -90,6 +90,20 @@ docker run -d --restart=always --name kitani-validator \
   --state /home/kitani/.kitani-validator/state.json
 ```
 
+### Submitting for another hotkey (weight delegation)
+
+If the hotkey with the stake can't live on this machine (for example a subnet owner hotkey that is
+also a coldkey), let it authorise this machine's hotkey as its weight delegate once, from wherever
+that key is kept:
+
+```bash
+btcli weights delegate set --netuid 132 --delegate <this validator's hotkey address> --wallet.name <wallet> --wallet.hotkey <hotkey>
+```
+
+Then add `--for-hotkey <that hotkey's address>`. Weights are set as that hotkey, with its stake.
+Delegated calls pay a normal transaction fee (about τ0.0005 each) from this machine's hotkey, so
+keep a little TAO on it.
+
 ## 4. What it checks
 
 1. The Ed25519 signature over the payload, with the pinned key.
